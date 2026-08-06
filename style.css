@@ -97,13 +97,17 @@ body {
 
 /* Sidebar */
 .sidebar {
-    width: 380px;
+    width: 350px;
     padding: 2rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     flex-shrink: 0;
     z-index: 10;
+}
+
+.right-sidebar {
+    width: 300px;
 }
 
 .header h1 {
@@ -370,6 +374,45 @@ canvas {
     gap: 0.75rem;
 }
 
+.history-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+}
+
+.history-container::-webkit-scrollbar {
+    width: 6px;
+}
+.history-container::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.history-list li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    animation: slideIn 0.3s ease forwards;
+}
+
+.history-list .empty-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    background: transparent;
+    border: none;
+}
+
 .winners-list li {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -427,7 +470,7 @@ canvas {
         overflow-y: visible;
     }
     
-    .sidebar {
+    .sidebar, .right-sidebar {
         width: 100%;
         max-height: none;
     }

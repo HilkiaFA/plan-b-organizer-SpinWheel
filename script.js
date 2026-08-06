@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const winnersList = document.getElementById("winnersList");
   const closeModalBtn = document.getElementById("closeModalBtn");
 
+  const historyList = document.getElementById("historyList");
+  const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
   let names = [];
   let currentRotation = 0;
   let isSpinning = false;
@@ -36,13 +39,57 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   function init() {
-    namesInput.value = "Hilkia Farrel Azaria";
+    const savedNames = localStorage.getItem("spinWheelNames");
+    if (savedNames !== null) {
+      namesInput.value = savedNames;
+    } else {
+      namesInput.value = "Hilkia Farrel Azaria";
+    }
     updateNames();
     drawWheel();
+    renderHistory();
   }
+
+  function getSavedHistory() {
+    try {
+      const stored = localStorage.getItem("spinWheelHistory");
+      return stored ? JSON.parse(stored) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveToHistory(winners) {
+    const current = getSavedHistory();
+    const newHistory = [...winners, ...current]; 
+    localStorage.setItem("spinWheelHistory", JSON.stringify(newHistory));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const history = getSavedHistory();
+    historyList.innerHTML = "";
+    if (history.length === 0) {
+      historyList.innerHTML = `<li class="empty-msg">Belum ada pemenang</li>`;
+      return;
+    }
+
+    history.forEach((name, idx) => {
+      const li = document.createElement("li");
+      li.style.animationDelay = `${idx * 0.05}s`;
+      li.textContent = name;
+      historyList.appendChild(li);
+    });
+  }
+
+  clearHistoryBtn.addEventListener("click", () => {
+    localStorage.removeItem("spinWheelHistory");
+    renderHistory();
+  });
 
   function updateNames() {
     const rawText = namesInput.value;
+    localStorage.setItem("spinWheelNames", rawText);
     names = rawText
       .split("\n")
       .map((n) => n.trim())
@@ -213,16 +260,11 @@ document.addEventListener("DOMContentLoaded", () => {
     winSound.play().catch(e => console.log("Audio diblokir oleh browser:", e));
 
     showWinners(winners);
+    saveToHistory(winners);
 
     names = availableIndices.map((idx) => names[idx]);
     namesInput.value = names.join("\n");
-
-    nameCountSpan.textContent = `${names.length} nama terdaftar`;
-    const maxWinners = Math.max(1, names.length);
-    winnerCountInput.max = maxWinners;
-    if (parseInt(winnerCountInput.value) > maxWinners) {
-      winnerCountInput.value = maxWinners;
-    }
+    updateNames();
 
     drawWheel();
 
@@ -319,7 +361,6 @@ document.addEventListener("DOMContentLoaded", () => {
           drawWheel();
           alert(`Berhasil memuat ${newNames.length} nama dari Excel.`);
         } else {
-          // Debugging info if names not found
           let keysFound = json.length > 0 ? Object.keys(json[0]).join(", ") : "Kosong";
           alert(
             `Format Excel tidak dikenali. Pastikan ada kolom "Nama". Kolom yang terdeteksi: ${keysFound}`

@@ -77,8 +77,25 @@
           <button id="spinBtn" class="spin-btn">SPIN!</button>
         </div>
       </main>
-      <a>Create by Hilkia</a>
+
+      <!-- Right Sidebar for History -->
+      <aside class="sidebar right-sidebar glass-panel">
+        <div class="header">
+          <h2>Riwayat</h2>
+          <p class="subtitle">Pemenang Sebelumnya</p>
+        </div>
+        <div class="history-container">
+          <ul id="historyList" class="history-list">
+            <li class="empty-msg">Belum ada pemenang</li>
+          </ul>
+        </div>
+        <button id="clearHistoryBtn" class="btn-secondary" style="margin-top: auto;">
+          Hapus Riwayat
+        </button>
+      </aside>
     </div>
+    
+    <div style="text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem; position: absolute; bottom: 10px; width: 100%;">Created by Hilkia</div>
 
     <div id="winnerModal" class="modal-overlay hidden">
       <div class="modal-content glass-panel">
