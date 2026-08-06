@@ -17,6 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentRotation = 0;
   let isSpinning = false;
 
+  const drumSound = new Audio("https://www.myinstants.com/media/sounds/drum-roll.mp3");
+  drumSound.loop = true;
+  const winSound = new Audio("https://www.myinstants.com/media/sounds/kids_cheering.mp3");
+
   const colors = [
     "#ef4444",
     "#f97316",
@@ -138,6 +142,9 @@ document.addEventListener("DOMContentLoaded", () => {
     spinBtn.disabled = true;
     updateBtn.disabled = true;
 
+=    drumSound.currentTime = 0;
+    drumSound.play().catch(e => console.log("Audio diblokir oleh browser:", e));
+
     let numWinners = parseInt(winnerCountInput.value) || 1;
     if (numWinners < 1) numWinners = 1;
     if (numWinners > names.length) numWinners = names.length;
@@ -198,6 +205,10 @@ document.addEventListener("DOMContentLoaded", () => {
       winners.push(names[actualIndex]);
       availableIndices.splice(randIdx, 1);
     }
+
+    drumSound.pause();
+    winSound.currentTime = 0;
+    winSound.play().catch(e => console.log("Audio diblokir oleh browser:", e));
 
     showWinners(winners);
 

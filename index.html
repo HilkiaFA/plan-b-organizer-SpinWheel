@@ -16,7 +16,6 @@
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- SheetJS for Excel parsing -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
   </head>
   <body>
@@ -52,7 +51,12 @@
 
         <div class="input-group">
           <label for="excelUpload">Atau Upload File Excel</label>
-          <input type="file" id="excelUpload" accept=".xlsx, .xls, .csv" class="file-input" />
+          <input
+            type="file"
+            id="excelUpload"
+            accept=".xlsx, .xls, .csv"
+            class="file-input"
+          />
         </div>
 
         <button id="updateBtn" class="btn-primary">
