@@ -60,25 +60,51 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function saveToHistory(winners) {
-    const current = getSavedHistory();
-    const newHistory = [...winners, ...current]; 
+    let current = getSavedHistory();
+    
+    if (current.length > 0 && typeof current[0] === "string") {
+      current = [{ drawNumber: 1, winners: current }];
+    }
+
+    const nextDrawNumber = current.length > 0 ? current[0].drawNumber + 1 : 1;
+    
+    const newHistory = [
+      { drawNumber: nextDrawNumber, winners: winners },
+      ...current
+    ];
+    
     localStorage.setItem("spinWheelHistory", JSON.stringify(newHistory));
     renderHistory();
   }
 
   function renderHistory() {
-    const history = getSavedHistory();
+    let history = getSavedHistory();
     historyList.innerHTML = "";
+    
     if (history.length === 0) {
       historyList.innerHTML = `<li class="empty-msg">Belum ada pemenang</li>`;
       return;
     }
 
-    history.forEach((name, idx) => {
-      const li = document.createElement("li");
-      li.style.animationDelay = `${idx * 0.05}s`;
-      li.textContent = name;
-      historyList.appendChild(li);
+    if (history.length > 0 && typeof history[0] === "string") {
+      history = [{ drawNumber: 1, winners: history }];
+    }
+
+    let delayIndex = 0;
+    
+    history.forEach((draw) => {
+      const titleLi = document.createElement("li");
+      titleLi.className = "history-group-title";
+      titleLi.textContent = `Hasil Undian Ke-${draw.drawNumber}`;
+      historyList.appendChild(titleLi);
+      
+      draw.winners.forEach((name) => {
+        const li = document.createElement("li");
+        li.style.animationDelay = `${delayIndex * 0.05}s`;
+        li.textContent = name;
+        historyList.appendChild(li);
+        delayIndex++;
+      });
     });
   }
 

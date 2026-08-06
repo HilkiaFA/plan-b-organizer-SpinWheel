@@ -26,7 +26,6 @@ body {
     position: relative;
 }
 
-/* Background animated orbs for premium feel */
 .background-orbs {
     position: absolute;
     top: 0;
@@ -76,7 +75,6 @@ body {
     100% { transform: translate(100px, 50px) scale(1.2); }
 }
 
-/* Glassmorphism Panel */
 .glass-panel {
     background: var(--panel-bg);
     backdrop-filter: blur(20px);
@@ -95,7 +93,6 @@ body {
     margin: 0 auto;
 }
 
-/* Sidebar */
 .sidebar {
     width: 350px;
     padding: 2rem;
@@ -221,7 +218,6 @@ textarea::-webkit-scrollbar-thumb {
     background: var(--secondary-hover);
 }
 
-/* Main Content (Wheel) */
 .main-content {
     flex-grow: 1;
     display: flex;
@@ -252,7 +248,6 @@ canvas {
     border-radius: 50%;
 }
 
-/* Enhanced Pointer */
 .wheel-pointer {
     position: absolute;
     top: -20px;
@@ -269,7 +264,6 @@ canvas {
     height: 100%;
 }
 
-/* Spin Button */
 .spin-btn {
     position: absolute;
     top: 50%;
@@ -306,7 +300,6 @@ canvas {
     box-shadow: none;
 }
 
-/* Modal */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -413,6 +406,18 @@ canvas {
     border: none;
 }
 
+.history-group-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0.25rem;
+}
+
 .winners-list li {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -456,7 +461,6 @@ canvas {
     min-width: 150px;
 }
 
-/* Responsive Design */
 @media (max-width: 1024px) {
     body {
         overflow: auto;
