@@ -415,28 +415,72 @@ canvas {
 
 /* Responsive Design */
 @media (max-width: 1024px) {
+    body {
+        overflow: auto;
+    }
+
     .app-container {
         flex-direction: column;
         padding: 1rem;
-        overflow-y: auto;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: visible;
     }
     
     .sidebar {
         width: 100%;
-        max-height: 400px;
+        max-height: none;
     }
     
+    .main-content {
+        min-height: 450px;
+        margin-bottom: 2rem;
+    }
+
     .wheel-container {
         width: 400px;
         height: 400px;
-        margin-top: 2rem;
-        margin-bottom: 2rem;
+        margin: 2rem auto;
     }
 }
 
 @media (max-width: 480px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
     .wheel-container {
-        width: 320px;
-        height: 320px;
+        width: 90vw;
+        max-width: 320px;
+        height: 90vw;
+        max-height: 320px;
+        margin: 1rem auto;
+    }
+    
+    .spin-btn {
+        width: 80px;
+        height: 80px;
+        font-size: 1.2rem;
+    }
+
+    .modal-content {
+        padding: 1.5rem;
+        width: 95%;
+    }
+
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .winners-list li {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .winners-list li .rank {
+        width: 25px;
+        height: 25px;
+        font-size: 0.85rem;
+        margin-right: 0.75rem;
     }
 }

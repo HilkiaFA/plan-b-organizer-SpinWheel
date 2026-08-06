@@ -52,7 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const maxWinners = Math.max(1, names.length);
     winnerCountInput.max = maxWinners;
-    if (parseInt(winnerCountInput.value) > maxWinners) {
+    let currentWinners = parseInt(winnerCountInput.value);
+    if (isNaN(currentWinners) || currentWinners < 1) currentWinners = 1;
+    if (currentWinners > maxWinners) {
       winnerCountInput.value = maxWinners;
     }
   }
@@ -142,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     spinBtn.disabled = true;
     updateBtn.disabled = true;
 
-=    drumSound.currentTime = 0;
+    drumSound.currentTime = 0;
     drumSound.play().catch(e => console.log("Audio diblokir oleh browser:", e));
 
     let numWinners = parseInt(winnerCountInput.value) || 1;
@@ -288,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const firstSheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[firstSheetName];
 
-        const json = XLSX.utils.sheet_to_json(worksheet);
+        const json = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
 
         const newNames = json.map((row) => {
           const getVal = (keyArr) => {
@@ -300,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return "";
           };
 
-          const nama = getVal(["nama", "name"]);
+          const nama = getVal(["nama", "name", "n"]);
           const unit = getVal(["unit kerja", "unit", "cabang", "unit_kerja"]);
 
           if (nama && unit) {
@@ -315,9 +317,12 @@ document.addEventListener("DOMContentLoaded", () => {
           namesInput.value = newNames.join("\n");
           updateNames();
           drawWheel();
+          alert(`Berhasil memuat ${newNames.length} nama dari Excel.`);
         } else {
+          // Debugging info if names not found
+          let keysFound = json.length > 0 ? Object.keys(json[0]).join(", ") : "Kosong";
           alert(
-            "Format Excel tidak dikenali. Pastikan ada kolom 'Nama' dan 'Unit Kerja'."
+            `Format Excel tidak dikenali. Pastikan ada kolom "Nama". Kolom yang terdeteksi: ${keysFound}`
           );
         }
         excelUpload.value = "";
@@ -327,12 +332,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   namesInput.addEventListener("input", () => {
-    const rawText = namesInput.value;
-    const count = rawText
-      .split("\n")
-      .map((n) => n.trim())
-      .filter((n) => n.length > 0).length;
-    nameCountSpan.textContent = `${count} nama terdaftar`;
+    if (isSpinning) return;
+    updateNames();
+    drawWheel();
   });
 
   spinBtn.addEventListener("click", spin);
