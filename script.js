@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const namesInput = document.getElementById("namesInput");
   const winnerCountInput = document.getElementById("winnerCount");
+  const spinDurationInput = document.getElementById("spinDuration");
   const updateBtn = document.getElementById("updateBtn");
   const spinBtn = document.getElementById("spinBtn");
   const nameCountSpan = document.getElementById("nameCount");
@@ -240,7 +241,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ((targetOffset - currentRotation) % (2 * Math.PI)) +
       2 * Math.PI;
 
-    const duration = 5000;
+    let durationInSecs = parseInt(spinDurationInput.value);
+    if (isNaN(durationInSecs) || durationInSecs < 1) durationInSecs = 1;
+    if (durationInSecs > 60) durationInSecs = 60;
+    
+    const duration = durationInSecs * 1000;
     const startRotation = currentRotation;
     const startTime = performance.now();
 

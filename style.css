@@ -22,7 +22,6 @@ body {
     background-color: var(--bg-color);
     color: var(--text-main);
     min-height: 100vh;
-    overflow: hidden;
     position: relative;
 }
 
@@ -86,7 +85,7 @@ body {
 
 .app-container {
     display: flex;
-    height: 100vh;
+    height: 135vh;
     padding: 2rem;
     gap: 2rem;
     max-width: 1600px;

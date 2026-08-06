@@ -50,6 +50,11 @@
         </div>
 
         <div class="input-group">
+          <label for="spinDuration">Lama putaran (detik)</label>
+          <input type="number" id="spinDuration" value="5" min="1" max="60" />
+        </div>
+
+        <div class="input-group">
           <label for="excelUpload">Atau Upload File Excel</label>
           <input
             type="file"
@@ -59,9 +64,7 @@
           />
         </div>
 
-        <button id="updateBtn" class="btn-primary">
-          <span>Update Roda</span>
-        </button>
+        <button id="updateBtn"></button>
       </aside>
 
       <main class="main-content">
@@ -78,7 +81,6 @@
         </div>
       </main>
 
-      <!-- Right Sidebar for History -->
       <aside class="sidebar right-sidebar glass-panel">
         <div class="header">
           <h2>Riwayat</h2>
@@ -89,13 +91,28 @@
             <li class="empty-msg">Belum ada pemenang</li>
           </ul>
         </div>
-        <button id="clearHistoryBtn" class="btn-secondary" style="margin-top: auto;">
+        <button
+          id="clearHistoryBtn"
+          class="btn-secondary"
+          style="margin-top: auto"
+        >
           Hapus Riwayat
         </button>
       </aside>
     </div>
-    
-    <div style="text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem; position: absolute; bottom: 10px; width: 100%;">Created by Hilkia</div>
+
+    <div
+      style="
+        text-align: center;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.8rem;
+        position: absolute;
+        bottom: 10px;
+        width: 100%;
+      "
+    >
+      Created by Hilkia
+    </div>
 
     <div id="winnerModal" class="modal-overlay hidden">
       <div class="modal-content glass-panel">
