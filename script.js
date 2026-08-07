@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const historyList = document.getElementById("historyList");
   const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+  const exportExcelBtn = document.getElementById("exportExcelBtn");
 
   let names = [];
   let currentRotation = 0;
@@ -112,6 +113,38 @@ document.addEventListener("DOMContentLoaded", () => {
   clearHistoryBtn.addEventListener("click", () => {
     localStorage.removeItem("spinWheelHistory");
     renderHistory();
+  });
+
+  exportExcelBtn.addEventListener("click", () => {
+    let history = getSavedHistory();
+    if (history.length === 0) {
+      alert("Belum ada riwayat pemenang untuk diexport.");
+      return;
+    }
+
+    if (history.length > 0 && typeof history[0] === "string") {
+      history = [{ drawNumber: 1, winners: history }];
+    }
+
+    const exportData = [];
+    history.forEach((draw) => {
+      draw.winners.forEach((winner) => {
+        exportData.push({
+          "Undian Ke": draw.drawNumber,
+          "Nama Pemenang": winner
+        });
+      });
+    });
+
+    try {
+      const worksheet = XLSX.utils.json_to_sheet(exportData);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Riwayat Pemenang");
+      XLSX.writeFile(workbook, "Hasil_Undian_SpinWheel.xlsx");
+    } catch (error) {
+      console.error("Gagal melakukan export Excel:", error);
+      alert("Terjadi kesalahan saat mengekspor ke Excel. Pastikan library XLSX berhasil dimuat.");
+    }
   });
 
   function updateNames() {
